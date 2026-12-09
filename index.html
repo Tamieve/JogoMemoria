@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Match | Jogo da Memória</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header class="header">
+            <span class="tag">MEMORY GAME</span>
+            <h1>Jogo da Memória</h1>
+            <p>Encontre todos os pares e teste sua memória!</p>
+        </header>
+
+        <section class="painel">
+            <div class="info">
+                <span>⏱️ Tempo</span>
+                <strong id="tempo">00:00</strong>
+            </div>
+
+            <div class="info">
+                <span>🎯 Movimentos</span>
+                <strong id="movimentos">0</strong>
+            </div>
+
+            <div class="info">
+                <span>⭐ Pares</span>
+                <strong id="pares">0/8</strong>
+            </div>
+        </section>
+
+        <section class="tabuleiro" id="tabuleiro"></section>
+
+        <button id="reiniciar" class="btn">
+            ↻ Reiniciar jogo
+        </button>
+
+        <p class="recorde">
+            🏆 Seu recorde: <span id="recorde">--</span>
+        </p>
+
+        <div id="mensagem" class="mensagem">
+            <div class="mensagem-card">
+                <h2>🎉 Parabéns!</h2>
+                <p>Você encontrou todos os pares!</p>
+                <p id="resultado"></p>
+                <button id="jogarNovamente" class="btn">
+                    Jogar novamente
+                </button>
+            </div>
+        </div>
+
+        <footer>
+            Desenvolvido com ❤️ | Memory Match
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

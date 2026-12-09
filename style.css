@@ -1,0 +1,236 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fce4ec, #eee3ff, #fff0f5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    color: #514052;
+}
+
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255,255,255,0.88);
+    padding: 35px;
+    border-radius: 28px;
+    box-shadow: 0 15px 50px rgba(120, 80, 120, 0.12);
+    text-align: center;
+}
+
+.header {
+    margin-bottom: 25px;
+}
+
+.tag {
+    display: inline-block;
+    background: #f6dce9;
+    color: #a45b81;
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+h1 {
+    font-size: 32px;
+    color: #8c5b85;
+    margin-bottom: 8px;
+}
+
+.header p {
+    font-size: 13px;
+    color: #927d91;
+}
+
+.painel {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 25px;
+}
+
+.info {
+    background: #fff0f6;
+    border-radius: 15px;
+    padding: 13px 5px;
+}
+
+.info span {
+    display: block;
+    font-size: 11px;
+    color: #99738f;
+    margin-bottom: 5px;
+}
+
+.info strong {
+    font-size: 20px;
+    color: #925c86;
+}
+
+.tabuleiro {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    perspective: 1000px;
+}
+
+.carta {
+    aspect-ratio: 1;
+    cursor: pointer;
+    perspective: 800px;
+}
+
+.carta-inner {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.5s;
+}
+
+.carta.virada .carta-inner,
+.carta.combinada .carta-inner {
+    transform: rotateY(180deg);
+}
+
+.frente, .verso {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 17px;
+    backface-visibility: hidden;
+}
+
+.frente {
+    background: linear-gradient(135deg, #c995bb, #a88ac7);
+    color: white;
+    font-size: 30px;
+    box-shadow: 0 5px 12px rgba(120, 80, 130, 0.15);
+}
+
+.verso {
+    background: #fff0f6;
+    border: 2px solid #edc9df;
+    transform: rotateY(180deg);
+    font-size: 36px;
+}
+
+.carta.combinada .verso {
+    background: #e9f8ed;
+    border-color: #a9d9b6;
+}
+
+.btn {
+    background: linear-gradient(135deg, #c88db7, #9e7bc1);
+    color: white;
+    border: none;
+    padding: 13px 30px;
+    border-radius: 30px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 25px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 7px 18px rgba(150, 100, 160, 0.25);
+}
+
+.recorde {
+    margin-top: 18px;
+    font-size: 13px;
+    color: #94728d;
+}
+
+.mensagem {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(55, 35, 60, 0.65);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 10;
+}
+
+.mensagem.ativa {
+    display: flex;
+}
+
+.mensagem-card {
+    background: white;
+    padding: 40px 30px;
+    border-radius: 25px;
+    max-width: 380px;
+    width: 100%;
+    animation: aparecer 0.4s ease;
+}
+
+.mensagem-card h2 {
+    color: #a16c9a;
+    font-size: 28px;
+    margin-bottom: 15px;
+}
+
+.mensagem-card p {
+    color: #927d91;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+footer {
+    margin-top: 30px;
+    color: #ae91a8;
+    font-size: 11px;
+}
+
+@keyframes aparecer {
+    from {
+        opacity: 0;
+        transform: scale(0.8);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 22px 15px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .tabuleiro {
+        gap: 8px;
+    }
+
+    .verso {
+        font-size: 28px;
+    }
+
+    .frente {
+        font-size: 24px;
+    }
+}
